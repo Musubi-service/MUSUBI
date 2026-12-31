@@ -484,20 +484,12 @@ footer{background:linear-gradient(180deg,#1f4a3a,#122b22);margin-top:0;padding:6
 .route+.route{border-top:1px solid var(--line)}
 .route-line{display:none}
 .route-name{font-size:16px}
-.svc-tools{position:sticky;top:76px;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(255,250,240,.92);backdrop-filter:blur(10px);padding:12px;border:1px solid var(--line);border-radius:20px;margin-bottom:16px}
-.svc-tools input{flex:1;min-width:160px;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
-.svc-filters{display:flex;gap:8px}
-.svc-filters button{font:inherit;font-weight:700;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--nori);cursor:pointer}
-.svc-filters button.on{background:linear-gradient(135deg,#2e6b52,#17352b);color:#fff;border-color:transparent}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .svc-grid .detail{margin:0;padding:24px}
 .svc-empty{text-align:center;color:var(--muted);padding:32px 0}
 @media(max-width:640px){
   .route-card{grid-template-columns:1fr 1fr}
   .route{padding:16px}
-  .svc-tools{top:64px}
-  .svc-filters{width:100%}
-  .svc-filters button{flex:1;padding:12px 6px}
   .svc-grid{grid-template-columns:1fr}
   .svc-grid .detail{padding:22px}
 }
