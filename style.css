@@ -475,3 +475,5 @@ footer{background:linear-gradient(180deg,#1f4a3a,#122b22);margin-top:0;padding:6
 @media(max-width:640px){
   .tabbar a.active{background:linear-gradient(140deg,#3f8563,#7fb08c);box-shadow:0 8px 18px rgba(63,133,99,.45)}
 }
+
+.route-mark.map{background:#3f8563}.route-mark.news{background:#5b9a72}.route-mark.photo{background:#7fb08c}.route-mark.lab{background:#9cc4a6}
