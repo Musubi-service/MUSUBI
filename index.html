@@ -31,107 +31,128 @@
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
-      <svg class="hero-mark" width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 8 L63 28 L37 28 Z" fill="#ff8a3d"/>
-        <path d="M16 86 L16 34 L50 62 L84 34 L84 86" fill="none" stroke="#17352b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <h1>MUSUBI</h1>
-      <p class="tagline">人・街・サービスを結ぶ</p>
-      <p class="lead">
-        MUSUBIは、統合版Minecraftの都市サーバーから始まるプロジェクトです。
-        便利ツールやSNSなど、みんなの毎日と楽しみを結ぶサービスを少しずつ増やしていきます。
-      </p>
-      <div class="hero-btns">
-        <a class="btn btn-primary" href="services.html">サービスを見る</a>
-        <a class="btn btn-ghost" href="about.html">MUSUBIについて</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">MUSUBI — 人・街・サービスを結ぶ</p>
+        <h1>人と街を、<br>結んでいく。</h1>
       </div>
+      <div class="hero-side">
+        <p class="lead">
+          統合版Minecraftの都市サーバーから始まるプロジェクト。
+          便利ツールやSNSなど、みんなの毎日と楽しみを結ぶ場所を、少しずつ増やしていきます。
+        </p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="services.html">サービスを見る →</a>
+          <a class="btn btn-ghost" href="about.html">MUSUBIについて</a>
+        </div>
+      </div>
+      <div class="status-card">
+        <p class="status-title">いまのMUSUBI</p>
+        <p class="status-main"><span class="dot live"></span>RailCord 公開中</p>
+        <p class="status-sub"><span class="dot"></span>MUSUBI City・Tools 準備中</p>
+      </div>
+    </div>
+    <div class="hero-hills" aria-hidden="true">
+      <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+        <path d="M0 120 L180 70 L360 110 L540 55 L720 105 L900 60 L1080 110 L1260 70 L1440 115 L1440 180 L0 180 Z" fill="rgba(31,74,58,.16)"/>
+        <path d="M0 150 L220 105 L440 140 L660 95 L880 140 L1100 100 L1440 145 L1440 180 L0 180 Z" fill="rgba(23,53,43,.28)"/>
+      </svg>
     </div>
   </div>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="en">Services</p>
-        <h2>サービス</h2>
-        <p>MUSUBIが届けるサービスの一覧です。</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-              <path d="M4 21V9l5-3v15M9 21V4l6 3v14M15 21V10l5 3v8M2 21h20"/>
-            </svg>
-          </div>
-          <span class="badge">準備中</span>
-          <h3>MUSUBI City<small>統合版Minecraft 都市サーバー</small></h3>
-          <p>みんなで街を作って暮らす、統合版Minecraftの都市サーバー。お店や仕事、土地や家のある街をこれから作っていきます。</p>
-          <a class="go" href="city.html">詳しく見る →</a>
-        </article>
-
-        <article class="card">
-          <div class="icon orange" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>
-            </svg>
-          </div>
-          <span class="badge">準備中</span>
-          <h3>MUSUBI Tools<small>便利ツール</small></h3>
-          <p>毎日のちょっとした「あったらいいな」を助ける、シンプルで使いやすい便利ツールを届けます。</p>
-          <a class="go" href="services.html#tools">詳しく見る →</a>
-        </article>
-
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/>
-              <path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>
-            </svg>
-          </div>
-          <span class="badge live">公開中</span>
-          <h3>RailCord<small>by MUSUBI ・ 鉄道ファンのSNS</small></h3>
-          <p>鉄道ファンのためのSNS。投稿、いいね、リポスト、返信、フォローで、好きな鉄道の話をみんなと結びます。</p>
-          <a class="go" href="https://musubi-service.github.io/TrainCord/" target="_blank" rel="noopener">RailCordを開く →</a>
-        </article>
-      </div>
+  <section class="intro">
+    <div class="wrap intro-in">
+      <svg class="intro-mark" width="84" height="84" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 8 L63 28 L37 28 Z" fill="#ff8a3d"/>
+        <path d="M16 86 L16 34 L50 62 L84 34 L84 86" fill="none" stroke="#17352b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2>ひとつの名前で、<br>たくさんの場所を。</h2>
+      <p>
+        名前の由来は「おむすび」と「結ぶ」。<br>
+        人と人、街と暮らし、サービスと毎日を結んでいきたい、<br>
+        という思いを込めています。
+      </p>
     </div>
   </section>
 
-  <section id="about">
+  <section class="band" id="services">
     <div class="wrap">
-      <div class="about">
-        <h2>MUSUBIについて</h2>
-        <p>
-          名前の由来は「おむすび」と「結ぶ」。
-          人と人、街と暮らし、サービスと毎日を結んでいきたい、という思いを込めています。
-        </p>
-        <p>
-          はじまりは、統合版Minecraftの都市サーバー。
-          そこから便利ツールやSNSへと、少しずつ輪を広げていきます。
-        </p>
-        <div class="points">
-          <div class="point">
-            <h3>人を結ぶ</h3>
-            <p>SNSやコミュニティで、同じ「好き」を持つ人同士が出会える場所を作ります。</p>
-          </div>
-          <div class="point">
-            <h3>街を結ぶ</h3>
-            <p>都市サーバーで、みんなの建物やお店が集まる街を一緒に育てていきます。</p>
-          </div>
-          <div class="point">
-            <h3>毎日を結ぶ</h3>
-            <p>便利ツールで、日常の小さな手間を減らして、楽しむ時間を増やします。</p>
-          </div>
+      <div class="sec-row">
+        <div>
+          <p class="en">Services</p>
+          <h2>いまのサービス</h2>
+        </div>
+        <a class="text-link" href="services.html">すべてのサービス ›</a>
+      </div>
+      <div class="route-card">
+        <a class="route" href="city.html">
+          <span class="route-mark city">C</span>
+          <span class="route-name">MUSUBI City<small>統合版Minecraft 都市サーバー</small></span>
+          <span class="route-line" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="badge">準備中</span>
+        </a>
+        <a class="route" href="services.html#tools">
+          <span class="route-mark tools">T</span>
+          <span class="route-name">MUSUBI Tools<small>便利ツール</small></span>
+          <span class="route-line" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="badge">準備中</span>
+        </a>
+        <a class="route" href="https://musubi-service.github.io/TrainCord/" target="_blank" rel="noopener">
+          <span class="route-mark rail">R</span>
+          <span class="route-name">RailCord<small>by MUSUBI ・ 鉄道ファンのSNS</small></span>
+          <span class="route-line" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="badge live">公開中</span>
+        </a>
+      </div>
+      <p class="band-note">MUSUBI Cityは準備中です。参加方法やルールは、公開が近づいたらCityのページでお知らせします。</p>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="wrap">
+      <div class="sec-row">
+        <div>
+          <p class="en">Play</p>
+          <h2>MUSUBIでできること</h2>
         </div>
       </div>
+      <div class="play-grid">
+        <article class="play-item">
+          <div class="play-visual v-city" aria-hidden="true"><span>街</span></div>
+          <h3>街を作る</h3>
+          <p>都市サーバーで、家やお店、道路や公共施設をみんなで少しずつ作っていきます。</p>
+          <a class="text-link" href="city.html">MUSUBI Cityを見る ›</a>
+        </article>
+        <article class="play-item offset">
+          <div class="play-visual v-rail" aria-hidden="true"><span>話</span></div>
+          <h3>好きを話す</h3>
+          <p>RailCordで、鉄道の写真や話を投稿して、同じ「好き」を持つ人と出会えます。</p>
+          <a class="text-link" href="https://musubi-service.github.io/TrainCord/" target="_blank" rel="noopener">RailCordを開く ›</a>
+        </article>
+        <article class="play-item">
+          <div class="play-visual v-tools" aria-hidden="true"><span>助</span></div>
+          <h3>毎日を助ける</h3>
+          <p>便利ツールで、日常の小さな手間を減らして、楽しむ時間を増やします。</p>
+          <a class="text-link" href="services.html#tools">MUSUBI Toolsを見る ›</a>
+        </article>
+        <article class="play-item offset">
+          <div class="play-visual v-news" aria-hidden="true"><span>知</span></div>
+          <h3>続報を知る</h3>
+          <p>新しいサービスや公開のお知らせは、お知らせページにまとめていきます。</p>
+          <a class="text-link" href="news.html">お知らせを見る ›</a>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="news">
+  <section class="band" id="news">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="en">News</p>
-        <h2>お知らせ</h2>
+      <div class="sec-row">
+        <div>
+          <p class="en">News</p>
+          <h2>お知らせ</h2>
+        </div>
+        <a class="text-link" href="news.html">すべてのお知らせ ›</a>
       </div>
       <div class="news-list">
         <div class="news-item">
@@ -152,17 +173,75 @@
       </div>
     </div>
   </section>
+
+  <section id="start">
+    <div class="wrap start-grid">
+      <div>
+        <p class="en">Start</p>
+        <h2 class="start-title">はじめかた</h2>
+        <ol class="start-steps">
+          <li>
+            <span class="step-num">1</span>
+            <div><h3>サービスを見る</h3><p>いま公開中のものと、準備中のものを一覧で確認できます。</p></div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><h3>Cityの続報を待つ</h3><p>都市サーバーの参加方法は、公開が近づいたらCityのページで案内します。</p></div>
+          </li>
+          <li>
+            <span class="step-num goal">3</span>
+            <div><h3>RailCordで話す</h3><p>まずは公開中のRailCordで、鉄道の話をみんなと結んでみよう。</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="start-card">
+        <h3>みんなの集まる場所</h3>
+        <a class="place" href="https://musubi-service.github.io/TrainCord/" target="_blank" rel="noopener">
+          <span class="place-icon rail">R</span>
+          <span><strong>RailCord</strong><small>鉄道ファンのSNS。いま公開中です。</small></span>
+          <span class="place-arrow">›</span>
+        </a>
+        <a class="place" href="city.html">
+          <span class="place-icon city">C</span>
+          <span><strong>MUSUBI City</strong><small>統合版Minecraft都市サーバー。準備中です。</small></span>
+          <span class="place-arrow">›</span>
+        </a>
+        <a class="place" href="news.html">
+          <span class="place-icon news">N</span>
+          <span><strong>お知らせ</strong><small>公開や更新の続報はこちら。</small></span>
+          <span class="place-arrow">›</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap footer-in">
-    <a class="logo" href="#top" aria-label="MUSUBI トップ">
-      <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 8 L63 28 L37 28 Z" fill="#ff8a3d"/>
-        <path d="M16 86 L16 34 L50 62 L84 34 L84 86" fill="none" stroke="#17352b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      MUSUBI
-    </a>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#top" aria-label="MUSUBI トップ">
+        <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 8 L63 28 L37 28 Z" fill="#ff8a3d"/>
+          <path d="M16 86 L16 34 L50 62 L84 34 L84 86" fill="none" stroke="#17352b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        MUSUBI
+      </a>
+      <p>人・街・サービスを結ぶプロジェクト。</p>
+    </div>
+    <nav class="footer-col" aria-label="サービス">
+      <h3>サービス</h3>
+      <a href="services.html">サービス一覧</a>
+      <a href="city.html">MUSUBI City</a>
+      <a href="https://musubi-service.github.io/TrainCord/" target="_blank" rel="noopener">RailCord</a>
+    </nav>
+    <nav class="footer-col" aria-label="MUSUBI">
+      <h3>MUSUBI</h3>
+      <a href="about.html">MUSUBIについて</a>
+      <a href="news.html">お知らせ</a>
+      <a href="#top">トップへ戻る</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
     <p class="copy">© 2026 MUSUBI — 人・街・サービスを結ぶ</p>
   </div>
 </footer>
