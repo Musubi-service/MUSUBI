@@ -40,6 +40,16 @@
 
   <section>
     <div class="wrap">
+      <div class="svc-tools">
+        <input id="svc-search" type="search" placeholder="サービスを検索" aria-label="サービスを検索">
+        <div class="svc-filters" role="group" aria-label="絞り込み">
+          <button type="button" class="on" data-f="all">すべて</button>
+          <button type="button" data-f="公開中">公開中</button>
+          <button type="button" data-f="準備中">準備中</button>
+        </div>
+      </div>
+      <p id="svc-empty" class="svc-empty" hidden>見つかりませんでした。</p>
+      <div class="svc-grid">
       <article class="detail" id="city">
         <span class="badge">準備中</span>
         <h2>MUSUBI City</h2>
@@ -87,6 +97,7 @@
         <h2>MUSUBI Lab</h2>
         <p>実験中のものを置く場所です。Toolsに入れる前の試作品を、ここで試していきます。</p>
       </article>
+      </div>
     </div>
   </section>
 </main>
@@ -112,5 +123,27 @@
   <a href="news.html" aria-label="お知らせ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span>お知らせ</span></a>
 </nav>
 
+<script>
+(function(){
+  var q=document.getElementById('svc-search'),empty=document.getElementById('svc-empty'),filter='all';
+  var cards=[].slice.call(document.querySelectorAll('.svc-grid .detail'));
+  function apply(){
+    var word=q.value.trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var badge=c.querySelector('.badge')?c.querySelector('.badge').textContent.trim():'';
+      var ok=(filter==='all'||badge===filter)&&(!word||c.textContent.toLowerCase().indexOf(word)>-1);
+      c.hidden=!ok; if(ok)shown++;
+    });
+    empty.hidden=shown>0;
+  }
+  q.addEventListener('input',apply);
+  document.querySelectorAll('.svc-filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.svc-filters button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');filter=b.dataset.f;apply();
+    });
+  });
+})();
+</script>
 </body>
 </html>
