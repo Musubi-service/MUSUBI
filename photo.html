@@ -7,7 +7,7 @@
 <title>MUSUBI Photo | MUSUBI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fffaf0'/%3E%3Cpath d='M50 10 L62 28 L38 28 Z' fill='%23ff8a3d'/%3E%3Cpath d='M18 84 L18 36 L50 62 L82 36 L82 84' fill='none' stroke='%2317352b' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="description" content="MUSUBI Photo — マイクラと鉄道の写真ギャラリー。MUSUBIのサービスです。">
-<link rel="stylesheet" href="style.css?v=20261231c">
+<link rel="stylesheet" href="style.css?v=20261231d">
 </head>
 <body>
 
@@ -33,24 +33,47 @@
     <div class="wrap">
       <p class="en">Photo</p>
       <h1>MUSUBI Photo</h1>
-      <p>マイクラと鉄道の写真ギャラリー <span class="badge">準備中</span></p>
+      <p>マイクラと鉄道の写真ギャラリー <span class="badge badge-live">公開中</span></p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <article class="detail">
-        <h2>できること</h2>
-        <p>マイクラや鉄道の写真を投稿して、みんなで見せ合うギャラリーです。</p>
-      </article>
-      <article class="detail">
-        <h2>予定している機能</h2>
-        <p>写真の投稿、いいね、お気に入りのコレクションを考えています。</p>
-      </article>
-      <article class="detail">
-        <h2>公開について</h2>
-        <p>街の景色や、お気に入りの一枚を集めていきます。公開したらお知らせします。</p>
-      </article>
+
+      <div class="app-card"><h2>写真ギャラリー</h2>
+        <p>マイクラや鉄道の写真を追加できます。写真はこの端末の中だけに保存されます。</p>
+        <input class="app-input" id="cap" placeholder="写真のタイトル（例：E233系）">
+        <input type="file" id="file" accept="image/*" class="app-input">
+        <div class="chip-row"><button class="app-btn" id="allBtn">すべて</button><button class="app-btn sub" id="likeBtn">♥ お気に入り</button></div>
+        <div class="photo-grid" id="grid"></div>
+        <p id="empty"></p></div>
+      <script>
+      const $=id=>document.getElementById(id);
+      let photos=JSON.parse(localStorage.getItem('musubi-photos')||'[]'),onlyLike=false;
+      function save(){try{localStorage.setItem('musubi-photos',JSON.stringify(photos))}catch(e){alert('保存容量がいっぱいだよ。写真を減らしてね')}render()}
+      function render(){$('grid').innerHTML='';
+        const list=photos.filter(p=>!onlyLike||p.like);
+        $('empty').textContent=list.length?'':'まだ写真がないよ。上のボタンから追加してね。';
+        list.forEach(p=>{const i=photos.indexOf(p);const fig=document.createElement('figure');
+          const img=document.createElement('img');img.src=p.src;img.alt=p.cap;
+          const fc=document.createElement('figcaption');
+          const span=document.createElement('span');span.textContent=p.cap||'無題';
+          const heart=document.createElement('button');heart.className='app-btn sub';heart.textContent=p.like?'♥':'♡';
+          heart.onclick=()=>{photos[i].like=!photos[i].like;save()};
+          const del=document.createElement('button');del.className='app-btn sub';del.textContent='消す';
+          del.onclick=()=>{photos.splice(i,1);save()};
+          fc.append(span,heart,del);fig.append(img,fc);$('grid').appendChild(fig);});}
+      $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;
+        const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+          const scale=Math.min(1,900/img.width);c.width=img.width*scale;c.height=img.height*scale;
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          photos.unshift({src:c.toDataURL('image/jpeg',.82),cap:$('cap').value.trim(),like:false});
+          $('cap').value='';e.target.value='';save()};
+        img.src=URL.createObjectURL(f)};
+      $('allBtn').onclick=()=>{onlyLike=false;render()};
+      $('likeBtn').onclick=()=>{onlyLike=true;render()};
+      render();
+      </script>
       <p style="margin-top:20px"><a href="index.html#services" style="font-weight:700;color:#2e6b52">← トップにもどる</a></p>
     </div>
   </section>

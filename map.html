@@ -7,7 +7,7 @@
 <title>MUSUBI Map | MUSUBI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fffaf0'/%3E%3Cpath d='M50 10 L62 28 L38 28 Z' fill='%23ff8a3d'/%3E%3Cpath d='M18 84 L18 36 L50 62 L82 36 L82 84' fill='none' stroke='%2317352b' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="description" content="MUSUBI Map — MUSUBI Cityの街の地図。MUSUBIのサービスです。">
-<link rel="stylesheet" href="style.css?v=20261231c">
+<link rel="stylesheet" href="style.css?v=20261231d">
 </head>
 <body>
 
@@ -33,24 +33,43 @@
     <div class="wrap">
       <p class="en">Map</p>
       <h1>MUSUBI Map</h1>
-      <p>MUSUBI Cityの街の地図 <span class="badge">準備中</span></p>
+      <p>MUSUBI Cityの街の地図 <span class="badge badge-live">公開中</span></p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <article class="detail">
-        <h2>できること</h2>
-        <p>MUSUBI Cityの街を、地図で見られるようにします。お店や駅、家のある場所がひと目で分かります。</p>
-      </article>
-      <article class="detail">
-        <h2>予定している機能</h2>
-        <p>場所の検索、お店や駅のピン表示、街のエリア表示を考えています。</p>
-      </article>
-      <article class="detail">
-        <h2>公開について</h2>
-        <p>Cityの公開に合わせて、少しずつ地図を育てていきます。</p>
-      </article>
+
+      <div class="app-card"><h2>MUSUBI City マップ</h2>
+        <p>地図をタップすると、場所のピンを立てられます。ピンはこの端末に保存されます。</p>
+        <div class="map-box" id="mapBox">
+          <div class="map-road" style="left:0;right:0;top:46%;height:26px"></div>
+          <div class="map-road" style="top:0;bottom:0;left:44%;width:26px"></div>
+          <div class="map-road" style="left:0;right:0;top:78%;height:14px"></div>
+          <div class="map-road" style="top:0;bottom:0;left:78%;width:14px"></div>
+        </div>
+        <input class="app-input" id="pinSearch" placeholder="ピンを検索">
+        <ul class="pin-list" id="pinList"></ul></div>
+      <script>
+      const $=id=>document.getElementById(id);
+      let pins=JSON.parse(localStorage.getItem('musubi-pins')||'[{"x":47,"y":42,"name":"中央駅（予定）"},{"x":20,"y":25,"name":"おむすび広場（予定）"}]');
+      function render(){document.querySelectorAll('.map-pin').forEach(e=>e.remove());
+        const q=$('pinSearch').value.trim();
+        $('pinList').innerHTML='';
+        pins.forEach((p,i)=>{const el=document.createElement('div');el.className='map-pin';
+          el.style.left=p.x+'%';el.style.top=p.y+'%';el.innerHTML='📍<small></small>';
+          el.querySelector('small').textContent=p.name;$('mapBox').appendChild(el);
+          if(q&&!p.name.includes(q))return;
+          const li=document.createElement('li');li.textContent='📍 '+p.name+' ';
+          const b=document.createElement('button');b.className='app-btn sub';b.textContent='消す';
+          b.onclick=()=>{pins.splice(i,1);save()};li.appendChild(b);$('pinList').appendChild(li);});}
+      function save(){localStorage.setItem('musubi-pins',JSON.stringify(pins));render()}
+      $('mapBox').onclick=e=>{if(e.target.closest('.map-pin'))return;
+        const r=$('mapBox').getBoundingClientRect();
+        const name=prompt('場所の名前を入れてね');if(!name)return;
+        pins.push({x:Math.round((e.clientX-r.left)/r.width*100),y:Math.round((e.clientY-r.top)/r.height*100),name});save()};
+      $('pinSearch').oninput=render;render();
+      </script>
       <p style="margin-top:20px"><a href="index.html#services" style="font-weight:700;color:#2e6b52">← トップにもどる</a></p>
     </div>
   </section>

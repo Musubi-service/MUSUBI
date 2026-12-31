@@ -7,7 +7,7 @@
 <title>MUSUBI Lab | MUSUBI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fffaf0'/%3E%3Cpath d='M50 10 L62 28 L38 28 Z' fill='%23ff8a3d'/%3E%3Cpath d='M18 84 L18 36 L50 62 L82 36 L82 84' fill='none' stroke='%2317352b' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="description" content="MUSUBI Lab — 実験中の試作品置き場。MUSUBIのサービスです。">
-<link rel="stylesheet" href="style.css?v=20261231c">
+<link rel="stylesheet" href="style.css?v=20261231d">
 </head>
 <body>
 
@@ -33,24 +33,61 @@
     <div class="wrap">
       <p class="en">Lab</p>
       <h1>MUSUBI Lab</h1>
-      <p>実験中の試作品置き場 <span class="badge">準備中</span></p>
+      <p>実験中の試作品置き場 <span class="badge badge-live">公開中</span></p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <article class="detail">
-        <h2>できること</h2>
-        <p>実験中のものを置く場所です。Toolsに入れる前の試作品を、ここで試していきます。</p>
-      </article>
-      <article class="detail">
-        <h2>予定している実験</h2>
-        <p>新しいツールの試作や、デザインの実験を置いていきます。うまくいったものは正式サービスになります。</p>
-      </article>
-      <article class="detail">
-        <h2>公開について</h2>
-        <p>試作品ができたら、このページに並べていきます。</p>
-      </article>
+
+      <div class="app-card"><h2>実験1：反応速度テスト</h2>
+        <p>緑になったら、できるだけ早くタップしてね。</p>
+        <div class="react-box" id="react">タップしてスタート</div>
+        <div class="app-out" id="reactOut"></div></div>
+      <div class="app-card"><h2>実験2：10秒連打</h2>
+        <p>10秒で何回タップできる？</p>
+        <div class="react-box" id="tapBox" style="background:#3f8563">タップしてスタート</div>
+        <div class="app-out" id="tapOut"></div></div>
+      <div class="app-card"><h2>実験3：色あてクイズ</h2>
+        <p>表示された色の名前を当ててね。</p>
+        <div id="colorBox" style="height:110px;border-radius:16px;margin:10px 0"></div>
+        <div class="chip-row" id="colorBtns"></div>
+        <div class="app-out" id="colorOut"></div></div>
+      <script>
+      const $=id=>document.getElementById(id);
+      let state='idle',t0=0,to=null;
+      $('react').onclick=()=>{const box=$('react');
+        if(state==='idle'||state==='done'){state='wait';box.style.background='#c0392b';box.textContent='緑になるまで待って…';
+          to=setTimeout(()=>{state='go';t0=performance.now();box.style.background='#27ae60';box.textContent='今だ！タップ！'},800+Math.random()*2500);}
+        else if(state==='wait'){clearTimeout(to);state='done';box.style.background='#57a773';box.textContent='早すぎ！もう一度タップ';}
+        else if(state==='go'){const ms=Math.round(performance.now()-t0);state='done';
+          box.style.background='#57a773';box.textContent='もう一度やる';
+          const best=+localStorage.getItem('musubi-react-best')||0;
+          if(!best||ms<best)localStorage.setItem('musubi-react-best',ms);
+          $('reactOut').textContent=ms+'ms（ベスト '+localStorage.getItem('musubi-react-best')+'ms）';}};
+      let taps=0,tapping=false;
+      $('tapBox').onclick=()=>{if(!tapping){tapping=true;taps=0;$('tapOut').textContent='';
+          $('tapBox').textContent='連打！ 0回';
+          setTimeout(()=>{tapping=false;$('tapBox').textContent='もう一度やる';
+            const best=+localStorage.getItem('musubi-tap-best')||0;
+            if(taps>best)localStorage.setItem('musubi-tap-best',taps);
+            $('tapOut').textContent=taps+'回（ベスト '+localStorage.getItem('musubi-tap-best')+'回）';},10000);}
+        else{taps++;$('tapBox').textContent='連打！ '+taps+'回';}};
+      const colors=[['あか','#e74c3c'],['あお','#3498db'],['みどり','#27ae60'],['きいろ','#f1c40f'],['むらさき','#9b59b6'],['オレンジ','#e67e22']];
+      let answer=null,score=0,round=0;
+      function quiz(){round++;answer=colors[Math.floor(Math.random()*colors.length)];
+        $('colorBox').style.background=answer[1];
+        const opts=[...colors].sort(()=>Math.random()-.5).slice(0,4);
+        if(!opts.includes(answer))opts[0]=answer;
+        $('colorBtns').innerHTML='';
+        opts.sort(()=>Math.random()-.5).forEach(c=>{const b=document.createElement('button');
+          b.className='app-btn sub';b.textContent=c[0];
+          b.onclick=()=>{if(c===answer){score++;$('colorOut').textContent='正解！ '+score+'/'+round+'問';}
+            else $('colorOut').textContent='ざんねん、正解は「'+answer[0]+'」 '+score+'/'+round+'問';
+            setTimeout(quiz,900);};
+          $('colorBtns').appendChild(b);});}
+      quiz();
+      </script>
       <p style="margin-top:20px"><a href="index.html#services" style="font-weight:700;color:#2e6b52">← トップにもどる</a></p>
     </div>
   </section>
