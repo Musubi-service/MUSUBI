@@ -493,3 +493,13 @@ footer{background:linear-gradient(180deg,#1f4a3a,#122b22);margin-top:0;padding:6
   .svc-grid{grid-template-columns:1fr}
   .svc-grid .detail{padding:22px}
 }
+
+/* services page: compact 2-column cards on mobile too */
+@media(max-width:640px){
+  .svc-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .svc-grid .detail{padding:16px 14px;border-radius:18px}
+  .svc-grid .detail h2{font-size:16px;line-height:1.35;margin:8px 0 6px}
+  .svc-grid .detail p{font-size:12.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .svc-grid .detail p + p{display:none}
+  .svc-grid .detail .badge{font-size:11px;padding:4px 10px}
+}
