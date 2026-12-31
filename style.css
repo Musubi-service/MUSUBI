@@ -503,3 +503,10 @@ footer{background:linear-gradient(180deg,#1f4a3a,#122b22);margin-top:0;padding:6
   .svc-grid .detail p + p{display:none}
   .svc-grid .detail .badge{font-size:11px;padding:4px 10px}
 }
+
+/* tab bar: all services, horizontally scrollable */
+@media(max-width:640px){
+  .tabbar{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar a{flex:0 0 auto;min-width:62px}
+}
