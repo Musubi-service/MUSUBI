@@ -601,3 +601,33 @@ footer{background:linear-gradient(180deg,#1d4436,#122a21)}
   .launcher-bar a span,.launcher-bar .launch-btn>span:last-child{white-space:nowrap;font-size:11px;line-height:1.2}
   .launch-btn .dots{grid-template-columns:repeat(3,5px)}
 }
+
+/* corporate refresh */
+:root{--rice:#f7f8f7;--line:#dde3df;--radius:10px}
+body{background:#f7f8f7;color:#1f2a25}
+header{background:rgba(255,255,255,.96);border-bottom:2px solid var(--nori);box-shadow:0 2px 12px rgba(23,53,43,.06)}
+.header-in{height:68px}
+.logo{letter-spacing:.22em}
+nav{color:#3d4a43;font-size:14px}
+nav a{padding:6px 2px;border-bottom:2px solid transparent}
+nav a:hover,nav a.active{color:var(--nori);border-bottom-color:var(--accent)}
+.hero{background:linear-gradient(160deg,#123128 0%,#17352b 55%,#1f4a3a 100%);color:#fff;padding:96px 0 84px;text-align:left}
+.hero::before,.hero::after{display:none}
+.hero h1{color:#fff;letter-spacing:.14em}
+.hero .tagline{color:#e8f0ea}
+.hero .lead,.hero p{color:#c9d8ce}
+.btn,.app-btn{border-radius:6px}
+.card,.detail,.news-list,.route,.place,.status-card{border-radius:10px;box-shadow:0 2px 10px rgba(23,53,43,.06)}
+.route-mark,.launch-mark{border-radius:8px}
+.badge{border-radius:4px;letter-spacing:.06em}
+section{padding:64px 0}
+.sec-row h2,.detail h2{letter-spacing:.04em}
+.page-hero{background:linear-gradient(160deg,#123128,#1f4a3a);color:#fff;padding:64px 0 56px}
+.page-hero h1{color:#fff}
+.page-hero p{color:#c9d8ce}
+.page-hero .en{color:#ffb25e;letter-spacing:.3em;text-transform:uppercase;font-size:12px;font-weight:800}
+footer{background:#10261f;color:#c9d8ce;border-radius:0}
+footer a{color:#e8f0ea}
+.tabbar{background:rgba(16,38,31,.94)}
+.launch-panel{border-radius:14px}
+.launch-tile{border-radius:10px;background:#f2f5f3}
